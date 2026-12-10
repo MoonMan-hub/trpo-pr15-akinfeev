@@ -24,7 +24,7 @@ src/forecast.js      buildForecastUrl, normalizeForecast, ForecastError (чис�
 src/weather.js       подписи и значки по weather_code, форматирование
 src/composables/     useReference (справочники), useWeather (data, loading, error, load)
 src/components/      CitySelector, CurrentWeather, ForecastList, WeatherIcon, RefreshBar
-tests/               11 проверок
+tests/               15 проверок
 ```
 
 ## Как используется dataset

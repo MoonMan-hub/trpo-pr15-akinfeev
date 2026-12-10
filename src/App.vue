@@ -3,13 +3,14 @@ import { ref } from 'vue'
 import CitySelector from './components/CitySelector.vue'
 import CurrentWeather from './components/CurrentWeather.vue'
 import ForecastList from './components/ForecastList.vue'
+import RefreshBar from './components/RefreshBar.vue'
 import { useReference } from './composables/useReference.js'
 import { useWeather } from './composables/useWeather.js'
 
 const { cities, codes, fields, error: referenceError } = useReference()
 const city = ref(null)
 const mode = ref('online')
-const { data, loading, error } = useWeather({ city, mode, fields })
+const { data, loading, error, updatedAt, load } = useWeather({ city, mode, fields })
 </script>
 
 <template>
@@ -22,6 +23,7 @@ const { data, loading, error } = useWeather({ city, mode, fields })
     <div v-else class="grid">
       <CitySelector :cities="cities" :selected-name="city?.name ?? ''" @select="city = $event" />
       <main>
+        <RefreshBar v-model:mode="mode" :loading="loading" :disabled="!city" :updated-at="updatedAt" @reload="load" />
         <p v-if="loading" class="state" role="status">Загружаем прогноз…</p>
         <p v-else-if="error" class="state error" role="alert">{{ error }}</p>
         <template v-else-if="data">
